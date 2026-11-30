@@ -71,7 +71,7 @@ Where secrets cannot be scoped to an environment, the environment goes in the na
 
 | Concept | GitHub | Azure DevOps | GitLab | Bitbucket Cloud | Gitea / Forgejo / Codeberg |
 |---|---|---|---|---|---|
-| AI review in CI | claude-code-action, with the Claude GitHub App installed | A CI job runs the Claude Code CLI headless (`claude -p`, not `--bare`) with an API key stored as a secret, told to read `REVIEW.md` and `AGENTS.md` first, and posts comments through the comment API below | Same as Azure DevOps | Same as Azure DevOps | Same as Azure DevOps |
+| AI review in CI | The reviewer chosen in architect step 11 (`../../architect/references/ci-review-tools.md`). Claude: claude-code-action, with the Claude GitHub App installed. Codex: openai/codex-action. PR-Agent, ai-review, Kodus: their own setup. | Claude or Codex: a CI job runs the agent's CLI headless (`claude -p`, not `--bare`; or `codex review` / `codex exec`) with an API key stored as a secret, told to read `REVIEW.md` and `AGENTS.md` first where it takes instructions, and posts comments through the comment API below. PR-Agent, ai-review, Kodus: their own setup. | Same as Azure DevOps | Same as Azure DevOps | Same as Azure DevOps. Kodus supports Forgejo; PR-Agent and ai-review support Gitea. |
 | Inline PR comments via API (AI review bot) | `POST /repos/{o}/{r}/pulls/{n}/reviews` with `comments[]` (`path`, `line`, `side`), or `POST .../pulls/{n}/comments`. Threads are resolvable through GraphQL `resolveReviewThread`. | `POST .../pullRequests/{id}/threads?api-version=7.1` with `threadContext {filePath, rightFileStart{line,offset}, rightFileEnd}`. Thread status is active, fixed or closed. No `az` command exists for it. | `POST /projects/:id/merge_requests/:iid/discussions` with `position` (`base_sha`, `start_sha`, `head_sha`, `position_type=text`, `new_path`, `new_line`). Threads are resolvable. | `POST /2.0/repositories/{ws}/{repo}/pullrequests/{id}/comments` with `inline: {path, to}`; a PR tasks API; Code Insights reports and annotations per commit | `POST /api/v1/repos/{o}/{r}/pulls/{n}/reviews` with `comments[] {path, body, new_position or old_position}`; `gt pr review --comments-file` |
 | CLI | `gh` (2.94 or later for dependencies) | `az` with the `azure-devops` extension (`az boards`, `az repos`, `az pipelines`) | `glab` | No official Bitbucket CLI for PRs was confirmed. Use the REST API with an API token (app passwords are being retired, U for dates); Atlassian's remote MCP server has PR tools; `acli jira workitem` covers Jira. | Gitea: `gt` (the official gitea-cli, which replaces `tea`). Forgejo / Codeberg: `fj` (forgejo-cli, version 0.x). Both forges also take REST at `/api/v1`. |
 | Dependency updates | Renovate, or Dependabot version and security updates (`.github/dependabot.yml`), free. Dependabot exists only on GitHub. | Renovate | Renovate | Renovate (supports Bitbucket Cloud) | Renovate (supports Gitea and Forgejo) |
@@ -97,7 +97,7 @@ The main agent verifies before every merge, on every platform, even where the pl
 
 ### Wait for CI with one blocking command
 
-The agent runs this in the background and reads the result when it ends.
+The agent waits on this command as `../workflow.md` ("Few calls") says, and reads the result when it ends.
 
 | Platform | Command |
 |---|---|
@@ -195,7 +195,7 @@ Which plans enforce branch rules and required checks:
 
 ## 7. Signing in to each CLI
 
-The user runs these themselves by typing `! <command>` in the prompt.
+The user runs these themselves: in Claude Code and Codex by typing `! <command>` in the prompt; in Antigravity in its integrated terminal (Ctrl+J) or any terminal.
 
 | Platform | Command |
 |---|---|
@@ -268,7 +268,7 @@ The user runs these themselves by typing `! <command>` in the prompt.
 | Enforced required approvals and checks | GitLab Free (approvals); Bitbucket below Premium (all merge checks) | The agent verifies before merging and tells the user that the platform does not enforce it |
 | Environments and environment secrets | Gitea/Forgejo; GitHub Free private repositories | A naming convention per environment (`STAGING_*`, `PROD_*`) |
 | Comment-on-PR CLI command | Azure DevOps; Bitbucket | REST (`az devops invoke` / `curl`) |
-| Blocking wait for CI | Azure DevOps, Bitbucket, Gitea/Forgejo | A poll loop run as one background command (section 3) |
+| Blocking wait for CI | Azure DevOps, Bitbucket, Gitea/Forgejo | A poll loop run as one blocking command (section 3) |
 | Dependabot | Every platform except GitHub | Renovate |
 
 ## 10. CLI commands

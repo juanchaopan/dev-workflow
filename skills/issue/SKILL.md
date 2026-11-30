@@ -40,7 +40,7 @@ An update PR that opens while an issue is being worked waits for the next `/issu
 
 ## The five steps
 
-Run them in order, each by its skill: `kickoff`, `architect`, `design`, `scaffold`, `implement`. Load the step's skill with the Skill tool and follow it for this issue. A step that has nothing to change in this issue leaves the comment "No change in this step: <reason>." and the next step starts.
+Run them in order, each by its skill: `kickoff`, `architect`, `design`, `scaffold`, `implement`. Read the step's `SKILL.md` (`../<step>/SKILL.md` from this skill's directory) and follow it for this issue. A step that has nothing to change in this issue leaves the comment "No change in this step: <reason>." and the next step starts.
 
 At the end of each step, in this order:
 

@@ -13,7 +13,7 @@ Read `../issue/workflow.md` first. Every rule there applies here. This step chan
 - Carry out only what `.docs/architecture.md` decided. When something needed is not decided, go back to the architect step.
 - "Set up the project" builds everything below. A later issue does only what its architect step changed: a new library, a new component, a new check, a new test subject, a new resource, a new secret.
 - Do not upgrade an older runtime on the developer's machine in the middle of an issue.
-- The tools' details, and where each tool publishes its latest release, are in the architect step's reference lists: `../architect/references/static-check-tools.md`, `test-tools.md`, `test-subjects.md`, `data-migration-tools.md`, `infrastructure-tools.md` and `dependency-updates.md`. The platform's commands and fallbacks are in `../issue/references/platforms.md`.
+- The tools' details, and where each tool publishes its latest release, are in the architect step's reference lists: `../architect/references/static-check-tools.md`, `test-tools.md`, `test-subjects.md`, `data-migration-tools.md`, `infrastructure-tools.md`, `dependency-updates.md` and `ci-review-tools.md`. The platform's commands and fallbacks are in `../issue/references/platforms.md`.
 
 ## Generate
 
@@ -63,7 +63,7 @@ With the hook tool chosen in architect:
 - The PR checks by the kind of branch: on an issue branch, the step check on the PR's commits and the PR title type matching the branch; on a release branch, the title `chore(release): <version>`; on a dependency update branch, a `fix(deps)` or `chore(deps)` title.
 - The required checks: the step check, the title check, `risk-gate`, and every job placed at the PR CI timing.
 - The risk rules file from architect, the jobs `risk` and `risk-gate`, and the job that removes the human approval when a new commit arrives, with the platform's mechanism and any token its fallback needs (`../issue/references/platforms.md`).
-- The AI review in CI when the architecture asks for it: claude-code-action on GitHub; on other platforms a job that runs Claude Code headless, reads `REVIEW.md` and `AGENTS.md` first and posts its comments through the platform's API (`../implement/references/claude-code.md`).
+- The AI review in CI, with the reviewer the architecture chose (`../architect/references/ci-review-tools.md`). Claude or Codex: the agent's own action on GitHub; on other platforms a job that runs the agent's CLI headless, reads `REVIEW.md` and `AGENTS.md` first where it takes instructions, and posts its comments through the platform's API (`../implement/references/claude-code.md`, `codex.md`). PR-Agent, ai-review or Kodus: the tool's own setup, pointed at `REVIEW.md` and `AGENTS.md` through its configuration.
 - After a release PR merges: tag the version and create the platform's release.
 - The dependency update tool from architect step 12, with the PR title types it set. Pin third-party CI actions and images to a commit or digest, updated by that tool.
 - CD, when there is staging: after a merge to `main`, deploy to staging, run `migrate` and `rebuild`, then `test-smoke` against staging. CD deploys code and runs migrations; it does not create infrastructure.

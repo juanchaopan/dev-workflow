@@ -5,7 +5,7 @@
 
 **Build a whole project on your own, the way a good team would.**
 
-dev-workflow is a Claude Code plugin that gives you the team: an architect, a designer, developers, reviewers and a release manager. You make the decisions. It does the work, one issue at a time, from the first idea to production.
+dev-workflow is a plugin for Claude Code, Codex and Antigravity that gives you the team: an architect, a designer, developers, reviewers and a release manager. You make the decisions. It does the work, one issue at a time, from the first idea to production.
 
 [![Watch episode 1: from an idea to production, 6 minutes](docs/video-thumbnail.jpg)](https://github.com/juanchaopan/dev-workflow/releases/download/v5.0.0/dev-workflow-5-ep1-en-landscape.mp4)
 
@@ -57,12 +57,35 @@ It works for any language and stack, on GitHub, GitLab, Azure DevOps, Bitbucket 
 
 ## Get started
 
-In Claude Code:
+### Claude Code
 
 ```
 /plugin marketplace add juanchaopan/dev-workflow
 /plugin install dev-workflow@dev-workflow
 ```
+
+### Codex
+
+```
+codex plugin marketplace add juanchaopan/dev-workflow
+```
+
+Then install dev-workflow from `/plugins`.
+
+dev-workflow needs the network for `git push`, the platform's command-line tool and package installs. Allow it in `~/.codex/config.toml`:
+
+```toml
+[sandbox_workspace_write]
+network_access = true
+```
+
+### Antigravity
+
+```
+agy plugin install https://github.com/juanchaopan/dev-workflow
+```
+
+### Then
 
 Start a new session and type `/kickoff`. You also need git and your code platform's command-line tool, such as `gh`. The agent tells you which one and how to sign in.
 
@@ -70,9 +93,24 @@ The plugin adds about 2,000 tokens to a session. A command's instructions are re
 
 ## Update
 
+Claude Code:
+
 ```
 claude plugin marketplace update dev-workflow
 claude plugin update dev-workflow@dev-workflow
+```
+
+Codex:
+
+```
+codex plugin marketplace upgrade dev-workflow
+```
+
+Antigravity:
+
+```
+agy plugin uninstall dev-workflow
+agy plugin install https://github.com/juanchaopan/dev-workflow
 ```
 
 Then start a new session. Your projects do not change by themselves: the next command uses the new version, and an issue in progress picks up where it stopped. To bring something new from an update into a project, ask for it with `/change`. 5.0 is a complete rewrite and does not convert projects from earlier versions.
@@ -87,6 +125,8 @@ Then start a new session. Your projects do not change by themselves: the next co
 | `/release` | Releases the next version |
 | `/deploy <target>` | Deploys to staging or production |
 | `/perf-test <target>` | Runs the load tests against a deployment |
+
+In Codex, type `$` instead of `/`, for example `$dev-workflow:kickoff`.
 
 ## Learn more
 

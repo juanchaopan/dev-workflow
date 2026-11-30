@@ -42,14 +42,22 @@ The main agent reads the issue, the design it relies on, `.docs/architecture.md`
 ## Before the PR
 
 1. Run the checks and tests the architecture placed before the PR and earlier, in the local run scope it set.
-2. Run Claude Code's built-in `/simplify`, `/code-review` at the level the architecture set, and `/security-review`, each by a new agent that first reads `REVIEW.md` and `AGENTS.md`. Use the commands as they are; do not rewrite their prompts. Fix what they find, each fix by a new agent.
+2. Run the three AI checks, simplification, correctness review at the level the architecture set, and security review, each by a new agent that first reads `REVIEW.md` and `AGENTS.md`. Which command or instructions each agent uses depends on the agent you run in (your agent's file in `references/`, "AI checks before the PR"):
+
+   | | Simplification | Correctness review | Security review |
+   |---|---|---|---|
+   | Claude Code | `/simplify` | `/code-review <level>` | `/security-review` |
+   | Codex | `references/review-simplify.md` | `codex review --base main` | `references/review-security.md` |
+   | Antigravity | `references/review-simplify.md` | `references/review-correctness.md` at the level | `references/review-security.md` |
+
+   Use the built-in commands as they are; do not rewrite their prompts. Fix what the checks find, each fix by a new agent.
 3. List for the user the notes outside the issue's goal (`workflow.md`, "One goal"). Those the user agrees to become new issues through /change.
 4. Open the PR, also when the issue changed only documents, linked so the issue closes when it merges. Its title follows the type table, e.g. `feat(order): filter orders by date (#12)`. The description says which tests ran and why, the smoke tests added, replaced or removed and which are production-safe, and the new and replaced baselines with links to the evidence.
 
 ## After the PR
 
 1. Handle every AI review comment: fix it, or close it with the reason. There is no limit on rounds.
-2. Wait for CI with one command that blocks until it finishes, run in the background; fix what fails.
+2. Wait for CI with one command that blocks until it finishes (`workflow.md`, "Few calls"); fix what fails.
 3. Get the human approval the way this run chose (`workflow.md`). A new commit removes it, and it is given again.
 4. When `main` has moved on, merge the latest `main` into the branch, push, and wait for CI again.
 5. Merge with the one command that confirms every condition first (`workflow.md`, "Merging"), squashing. Delete the local branch; keep or delete the remote branch as the architecture set.
