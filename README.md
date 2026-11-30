@@ -93,6 +93,8 @@ The plugin adds about 2,000 tokens to a session. A command's instructions are re
 
 ## Update
 
+Update the plugin:
+
 Claude Code:
 
 ```
@@ -113,7 +115,16 @@ agy plugin uninstall dev-workflow
 agy plugin install https://github.com/juanchaopan/dev-workflow
 ```
 
-Then start a new session. Your projects do not change by themselves: the next command uses the new version, and an issue in progress picks up where it stopped. To bring something new from an update into a project, ask for it with `/change`. 5.0 is a complete rewrite and does not convert projects from earlier versions.
+Then start a new session. Your projects do not change by themselves: the next command uses the new version, and an issue in progress picks up where it stopped.
+
+To bring an existing project up to the latest dev-workflow, run in the project:
+
+```
+/change Bring this project up to the latest dev-workflow
+/issue next
+```
+
+The agent compares the project's setup with the current dev-workflow, explains each difference and asks which to adopt, and creates one issue for those you choose; `/issue next` works it to done. The project keeps working with Claude Code, Codex and Antigravity alike. Projects from before 5.0 are not converted: 5.0 is a complete rewrite.
 
 ## Commands
 
