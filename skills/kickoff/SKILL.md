@@ -40,7 +40,7 @@ Ask in rounds, with multiple-choice questions wherever there are options, until 
 2. Create the project directory and the local repository with `main` as its default branch, and create the remote repository with the visibility chosen, its default branch `main`.
 3. Commit `.docs/brief.md` and `VERSION` as the first commit, `chore: start the project` with the trailer `Step: kickoff`, and push it to `main`. The main agent checks it against the step table itself (`workflow.md`, "Steps and what each may change").
 4. Create the labels on the platform: `type:feature`, `type:fix`, `type:refactor`, `type:maintenance`, `type:ops`, `type:spike`, `size:S`, `size:M`, `size:L`, `size:XL`, `risk:low`, `risk:medium`, `risk:high` and `human-reviewed`, or the platform's equivalents (`platforms.md`). Tell the user which were created.
-5. When the project directory is not the current one, tell the user to start Claude Code again in that directory.
+5. When the project directory is not the current one, tell the user to start their agent again in that directory.
 6. Tell the user the next command: /change, with what they want built first.
 
 ## The kickoff step

@@ -17,18 +17,22 @@ One pattern per line, relative to the repository root. `**` matches any number o
 
 ## High risk
 
-**The workflow and the checks themselves.** Relaxing a check, changing a baseline or changing CI always needs a person.
+**The workflow and the checks themselves.** Relaxing a check, changing a baseline, changing CI or changing what the AI agents and the AI reviewer are told always needs a person. `.claude/`, `.codex/` and `.agents/` hold the settings, skills, subagents and hooks of Claude Code, Codex and Antigravity; `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` are the rules the agents read.
 
 ```text
 <CI configuration directory>/**      e.g. .github/**, .gitlab-ci.yml, azure-pipelines.yml, bitbucket-pipelines.yml, .gitea/**, .forgejo/**
 <git hooks directory>/**             e.g. .githooks/**, .husky/**, lefthook.yml
 .claude/**
+.codex/**
+.agents/**
 AGENTS.md
 CLAUDE.md
+GEMINI.md
 REVIEW.md
 <risk rules file>
 <task runner file>                   e.g. Taskfile.yml, justfile, Makefile
 <configuration of every static check tool>   e.g. eslint.config.*, ruff.toml, checkstyle.xml, .editorconfig
+<configuration of the CI review tool>        e.g. .pr_agent.toml, .ai-review.yaml
 <architecture rule files and their baselines>
 ```
 
@@ -63,4 +67,4 @@ Text only.
 LICENSE
 ```
 
-High wins over low: `AGENTS.md` and `REVIEW.md` are Markdown, yet high.
+High wins over low: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `REVIEW.md` are Markdown, yet high.
