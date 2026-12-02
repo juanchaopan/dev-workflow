@@ -38,7 +38,7 @@ Sources: https://learn.chatgpt.com/docs/code-review.md, `codex-rs/exec/src/cli.r
 | Check | How it runs in Codex |
 |---|---|
 | Simplification | A new subagent follows `review-simplify.md` |
-| Correctness review | `codex review --base main`: reviews the changes against the base branch and reports prioritized findings without changing the working tree. It has no levels. `--base` cannot be combined with custom instructions, so the review reads `AGENTS.md` as Codex always does, but not `REVIEW.md` unless `AGENTS.md` points to it. Other targets: `--uncommitted`, `--commit SHA`. In the TUI the same is `/review`. `review_model` in `config.toml` sets its model |
+| Correctness review | `git fetch origin`, then `codex review --base origin/main`: reviews the changes against the base branch and reports prioritized findings without changing the working tree. The base is `origin/main`, as everywhere else in the workflow, because a local `main` can lag behind and bring commits already merged into the review. It has no levels. `--base` cannot be combined with custom instructions, so the review reads `AGENTS.md` as Codex always does, but not `REVIEW.md` unless `AGENTS.md` points to it. Other targets: `--uncommitted`, `--commit SHA`. In the TUI the same is `/review`. `review_model` in `config.toml` sets its model |
 | Security review | A new subagent follows `review-security.md`. Codex Security and `@codex security review` on GitHub are separate products |
 
 Codex has no built-in simplification command.

@@ -13,11 +13,11 @@ The patterns below are the usual starting point. Go through them with the user: 
 
 ## Pattern syntax
 
-One pattern per line, relative to the repository root. `**` matches any number of directories (`**/auth/**` matches an `auth` directory anywhere); `*` matches any characters within one directory level (`.docs/*.md`).
+One pattern per line, relative to the repository root. `**` matches any number of directories, including none (`**/auth/**` matches an `auth` directory anywhere, `**/AGENTS.md` also the `AGENTS.md` at the root); `*` matches any characters within one directory level (`.docs/*.md`).
 
 ## High risk
 
-**The workflow and the checks themselves.** Relaxing a check, changing a baseline, changing CI or changing what the AI agents and the AI reviewer are told always needs a person. `.claude/`, `.codex/` and `.agents/` hold the settings, skills, subagents and hooks of Claude Code, Codex and Antigravity; `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` are the rules the agents read.
+**The workflow and the checks themselves.** Relaxing a check, changing a baseline, changing CI or changing what the AI agents and the AI reviewer are told always needs a person. `.claude/`, `.codex/` and `.agents/` hold the settings, skills, subagents and hooks of Claude Code, Codex and Antigravity; `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` are the rules the agents read, at the repository root and in any subdirectory, where they apply to that directory.
 
 ```text
 <CI configuration directory>/**      e.g. .github/**, .gitlab-ci.yml, azure-pipelines.yml, bitbucket-pipelines.yml, .gitea/**, .forgejo/**
@@ -25,9 +25,9 @@ One pattern per line, relative to the repository root. `**` matches any number o
 .claude/**
 .codex/**
 .agents/**
-AGENTS.md
-CLAUDE.md
-GEMINI.md
+**/AGENTS.md
+**/CLAUDE.md
+**/GEMINI.md
 REVIEW.md
 <risk rules file>
 <task runner file>                   e.g. Taskfile.yml, justfile, Makefile
@@ -67,4 +67,4 @@ Text only.
 LICENSE
 ```
 
-High wins over low: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `REVIEW.md` are Markdown, yet high.
+High wins over low: `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` in any directory, and the root `REVIEW.md`, are Markdown, yet high.

@@ -47,7 +47,7 @@ The main agent reads the issue, the design it relies on, `.docs/architecture.md`
    | | Simplification | Correctness review | Security review |
    |---|---|---|---|
    | Claude Code | `/simplify` | `/code-review <level>` | `/security-review` |
-   | Codex | `references/review-simplify.md` | `codex review --base main` | `references/review-security.md` |
+   | Codex | `references/review-simplify.md` | `git fetch origin`, then `codex review --base origin/main` | `references/review-security.md` |
    | Antigravity | `references/review-simplify.md` | `references/review-correctness.md` at the level | `references/review-security.md` |
 
    Use the built-in commands as they are; do not rewrite their prompts. Fix what the checks find, each fix by a new agent.
