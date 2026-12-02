@@ -74,7 +74,7 @@ With the hook tool chosen in architect:
 ## Project files
 
 - `README.md`: one sentence on the project, and how to run it locally.
-- `AGENTS.md`: the languages from the brief, the task runner commands, how changes are checked, the branch and commit rules, and the platform's issue reference format.
+- `AGENTS.md`: the languages from the brief, the task runner commands, how changes are checked, the branch and commit rules, and the platform's issue reference format. How changes are checked includes the AI checks before the PR for each agent (the table in `../implement/SKILL.md`, "Before the PR"), with where the plugin's review instructions are (`skills/implement/references/` in the plugin repository, https://github.com/juanchaopan/dev-workflow), and says that the review standards are in `REVIEW.md`: `codex review --base origin/main` takes no custom instructions and reads only `AGENTS.md`.
 - `CLAUDE.md`: one line, `@AGENTS.md`.
 - `REVIEW.md`: the review standards the architecture holds.
 - `.gitignore` includes `secrets.local.env`.
