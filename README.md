@@ -17,7 +17,7 @@ dev-workflow is a plugin for Claude Code, Codex and Antigravity that gives you t
 flowchart LR
   idea(["💡 Idea"]) --> kickoff["<b>/kickoff</b><br/>brief, repo"]
   kickoff --> change["<b>/change</b><br/>issues"]
-  change --> issue["<b>/issue next</b><br/>design, code,<br/>review, merge"]
+  change --> issue["<b>/issue</b><br/>design, code,<br/>review, merge"]
   issue --> release["<b>/release</b><br/>v0.1.0"]
   release --> deploy["<b>/deploy</b><br/>live"]
   deploy --> users(["👥 Feedback"])
@@ -29,9 +29,9 @@ Six commands, one loop. Here is a booking site for a barbershop going from a sen
 ```text
 /kickoff            "A booking site for my barbershop"    →  brief, repository, labels
 /change             "Set up the project"                  →  #1 Set up the project
-/issue next         the architecture, in 13 questions     →  project, CI, CD, staging
+/issue              the architecture, in 13 questions     →  project, CI, CD, staging
 /change             "Customers book online"               →  #2 Book a time, #3 Staff view
-/issue next  (×2)   screens you approve, code, tests      →  #2, #3 reviewed and merged
+/issue (×2)         screens you approve, code, tests      →  #2, #3 reviewed and merged
 /release                                                  →  0.1.0
 /deploy production                                        →  live
 /change             "Let customers cancel a booking"      →  #4, #5 … and around again
@@ -121,10 +121,10 @@ To bring an existing project up to the latest dev-workflow, run in the project:
 
 ```
 /change Bring this project up to the latest dev-workflow
-/issue next
+/issue
 ```
 
-The agent compares the project's setup with the current dev-workflow, explains each difference and asks which to adopt, and creates one issue for those you choose; `/issue next` works it to done. The project keeps working with Claude Code, Codex and Antigravity alike. Projects from before 5.0 are not converted: 5.0 is a complete rewrite.
+The agent compares the project's setup with the current dev-workflow, explains each difference and asks which to adopt, and creates one issue for those you choose; `/issue` works it to done. The project keeps working with Claude Code, Codex and Antigravity alike. Projects from before 5.0 are not converted: 5.0 is a complete rewrite.
 
 ## Commands
 
@@ -132,7 +132,7 @@ The agent compares the project's setup with the current dev-workflow, explains e
 |---|---|
 | `/kickoff` | Starts a project: the brief, the code platform, the repository |
 | `/change` | Turns what you say into issues, each with a type, a size and acceptance criteria |
-| `/issue next` | Picks the next issue and works it to done; `/issue <n>` works a given one |
+| `/issue` | Picks the next issue and works it to done; `/issue <n>` works a given one |
 | `/release` | Releases the next version |
 | `/deploy <target>` | Deploys to staging or production |
 | `/perf-test <target>` | Runs the load tests against a deployment |

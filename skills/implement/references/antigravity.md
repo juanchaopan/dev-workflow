@@ -48,5 +48,5 @@ Sources: https://antigravity.google/docs/plugins/, https://antigravity.google/do
 
 - Antigravity reads `.antigravity-plugin/plugin.json`, which takes precedence over a root `plugin.json` and is meant for repositories that also ship `.claude-plugin/plugin.json`. Only `name` is required. Skills sit in `skills/<name>/SKILL.md`, and each skill's `name` must match its folder.
 - Install: `agy plugin install https://github.com/juanchaopan/dev-workflow`. No update command is documented: uninstall (`agy plugin uninstall dev-workflow`) and install again. `agy plugin import claude` reads plugins already installed in `~/.claude/plugins/`.
-- Each skill becomes a `/` command, for example `/issue next`; the agent also loads a skill by itself when the task matches its description.
+- Each skill becomes a `/` command, for example `/issue`; the agent also loads a skill by itself when the task matches its description.
 - Project rules: Antigravity reads `AGENTS.md` and `GEMINI.md`, and `.agents/rules/*.md`. It does not need `CLAUDE.md` or `GEMINI.md` when `AGENTS.md` exists.

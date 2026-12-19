@@ -86,7 +86,7 @@ Source: https://code.claude.com/docs/en/hooks.md
 Sources: https://code.claude.com/docs/en/plugins/components.md, https://code.claude.com/docs/en/plugins/create-marketplace.md, https://code.claude.com/docs/en/skills.md
 
 - Install: `/plugin marketplace add juanchaopan/dev-workflow`, then `/plugin install dev-workflow@dev-workflow`. Update: `claude plugin marketplace update dev-workflow`, then `claude plugin update dev-workflow@dev-workflow`, then a new session.
-- The user starts a skill with `/<skill>`, for example `/issue next`.
+- The user starts a skill with `/<skill>`, for example `/issue`.
 - Layout: `.claude-plugin/plugin.json` (only `name` required), `skills/<name>/SKILL.md`, `commands/` (legacy), `agents/*.md`, `hooks/hooks.json`, `.mcp.json`, `.lsp.json`, `bin/` (added to PATH), `monitors/monitors.json`, `output-styles/`, `themes/`. A CLAUDE.md at the plugin root is not loaded. Hooks in `hooks/hooks.json` register when the plugin loads, not when a skill runs.
 - Marketplace: `.claude-plugin/marketplace.json` requires `name`, `owner` and `plugins`; each entry needs `name` and `source`. Keep the entry name and the manifest name identical. Codex reads the same two files (`codex.md`).
 - Shared files: SKILL.md links to supporting files by relative path; keep SKILL.md under 500 lines; linked files load only when used. `${CLAUDE_PLUGIN_ROOT}` is the install directory (no state there); `${CLAUDE_PLUGIN_DATA}` holds data that survives updates.

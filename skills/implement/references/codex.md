@@ -71,6 +71,6 @@ Sources: `codex-rs/exec-server-protocol/src/protocol.rs` (`DISCOVERABLE_PLUGIN_M
 
 - Codex finds a plugin's manifest at `.codex-plugin/plugin.json`, `.claude-plugin/plugin.json` or `.cursor-plugin/plugin.json`, and a marketplace at `.agents/plugins/marketplace.json` or `.claude-plugin/marketplace.json` among others, so it reads dev-workflow's `.claude-plugin/` files as they are. Local plugin paths must start with `./`; `./` is the repository root.
 - Install: `codex plugin marketplace add juanchaopan/dev-workflow`, then install dev-workflow from `/plugins` and start a new session. Update: `codex plugin marketplace upgrade dev-workflow`, which refreshes the installed plugins from it, then a new session.
-- A plugin's skills are named `<plugin>:<skill>`. The user starts one with `$`, for example `$dev-workflow:issue next`, or picks it from `/skills`. Codex also picks a skill by itself when the task matches its description.
+- A plugin's skills are named `<plugin>:<skill>`. The user starts one with `$`, for example `$dev-workflow:issue`, or picks it from `/skills`. Codex also picks a skill by itself when the task matches its description.
 - Standalone skills live in `.agents/skills/` (from the working directory up to the repository root) and `~/.agents/skills/`.
 - Project rules: Codex reads `AGENTS.md` (and `AGENTS.override.md`) from the Codex home and from the repository root down to the working directory, up to `project_doc_max_bytes` (32 KiB by default). It does not need `CLAUDE.md`.

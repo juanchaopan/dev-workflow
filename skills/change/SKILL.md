@@ -11,7 +11,7 @@ Read `../issue/workflow.md` first. Every rule there applies here. The platform's
 
 When `.docs/architecture.md` does not exist, the project has not been set up. Whatever the user asked for, answer first: the project needs a "Set up the project" issue, done before anything else; once it is done, come back with this request. Then ask whether to create that issue.
 
-When the user agrees, create only that one `maintenance` issue, "Set up the project". Ask what its body needs, as for any issue (below). Then tell the user to run `/issue next`.
+When the user agrees, create only that one `maintenance` issue, "Set up the project". Ask what its body needs, as for any issue (below). Then tell the user to run `/issue`.
 
 ## Understand the request
 
@@ -63,4 +63,4 @@ Each issue gets:
 - #<number> <title>, or "nothing"
 ```
 
-Create them on the platform once the user has confirmed the split. Report the issue numbers and links, and the command to start: `/issue next`.
+Create them on the platform once the user has confirmed the split. Report the issue numbers and links, and the command to start: `/issue`.

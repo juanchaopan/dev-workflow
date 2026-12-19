@@ -1,7 +1,7 @@
 ---
 name: issue
-description: Works one issue from where it stands to done, on any code platform. /issue next first asks who gives the human approval, merges the open dependency update PRs whose CI passed (a failed one becomes a maintenance issue), then picks the next open issue that can start. Runs the five steps in order (kickoff, architect, design, scaffold, implement), each by its own skill, pushes and comments after every step, opens one pull request, merges it by risk tier and follows it until staging (or CI on main) proves it done. Spikes and ops issues run without steps. Use for "/issue 12", "/issue next", "work on issue 12" or "continue issue 12".
-argument-hint: <issue number> | next
+description: Works one issue from where it stands to done, on any code platform. /issue with no issue number first asks who gives the human approval, merges the open dependency update PRs whose CI passed (a failed one becomes a maintenance issue), then picks the next open issue that can start. Runs the five steps in order (kickoff, architect, design, scaffold, implement), each by its own skill, pushes and comments after every step, opens one pull request, merges it by risk tier and follows it until staging (or CI on main) proves it done. Spikes and ops issues run without steps. Use for "/issue", "/issue 12", "work on issue 12" or "continue issue 12".
+argument-hint: "[issue number]"
 ---
 
 # Issue
@@ -10,26 +10,26 @@ Read `workflow.md` in this skill's directory first. Every rule there applies her
 
 ## Who approves
 
-When the run may merge a PR, ask first who gives the human approval in this run (`workflow.md`, "Pull requests, risk and merging"). `/issue next` always asks, since it handles dependency update PRs; `/issue <number>` asks unless the issue is a `spike` or an `ops` issue. The answer holds for every PR this run merges.
+When the run may merge a PR, ask first who gives the human approval in this run (`workflow.md`, "Pull requests, risk and merging"). `/issue` with no issue number always asks, since it handles dependency update PRs; `/issue <number>` asks unless the issue is a `spike` or an `ops` issue. The answer holds for every PR this run merges.
 
 ## Dependency update PRs
 
-`/issue next` handles the open PRs of the dependency update tool before it picks an issue:
+`/issue` with no issue number handles the open PRs of the dependency update tool before it picks an issue:
 
 - **CI passed**: handle every AI review comment, get the human approval when the PR is medium or high risk, bring the branch up to date with `main` when it is behind and wait for CI again, then merge it (`workflow.md`, "Merging").
 - **CI failed**, for example a major upgrade that needs code changes: create a `maintenance` issue for the upgrade through /change, close the PR with a comment naming the issue, and let the issue do the work.
 
-An update PR that opens while an issue is being worked waits for the next `/issue next`.
+An update PR that opens while an issue is being worked waits for the next `/issue`.
 
 ## Which issue
 
 - `/issue <number>`: that issue.
-- `/issue next`: pick one open issue that carries a `type:` label, in this order:
+- `/issue` with no issue number: pick one open issue that carries a `type:` label, in this order:
   1. an issue already started and not done (it has a branch or step comments);
   2. among the rest, only issues whose dependencies are all closed;
   3. issues other open issues depend on come first;
   4. then the lowest number.
-  Every type can be picked, `spike` and `ops` included. Tell the user which issue you picked and why, then work it to done. The next issue needs another `/issue next`; the user can name one with `/issue <number>` instead.
+  Every type can be picked, `spike` and `ops` included. Tell the user which issue you picked and why, then work it to done. The next issue needs another `/issue`; the user can name one with `/issue <number>` instead.
 - When nothing can start, say what blocks each open issue and stop.
 
 ## Before the steps
