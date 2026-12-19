@@ -10,6 +10,7 @@ Source: https://antigravity.google/docs/hooks/ ("Interaction and media")
 
 - The tool is `ask_question`, with `questions`: each has `question`, `options` and `is_multi_select`. Limits on the number of questions and options, and whether subagents can use it: unverified.
 - Antigravity has no `!` prefix for the user's own commands. The user runs them in the app's integrated terminal (Ctrl+J on Windows and Linux, Cmd+J on macOS) or any terminal.
+- Built-in diff: the user runs `/diff` in the `agy` CLI to open the interactive diff viewer (All Changes, Per Turn, Commit Tree); the App/IDE also has the Review panel (`Ctrl+Alt+O` on Windows and Linux, `Cmd+Option+O` on macOS).
 
 ## 2. Subagents
 

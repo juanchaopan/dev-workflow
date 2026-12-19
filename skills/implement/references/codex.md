@@ -12,6 +12,7 @@ Sources: `codex-rs/core/src/tools/handlers/request_user_input_spec.rs`, `request
 - It is available only in Plan mode. In the Default mode, where the work happens, it exists only when the user has turned on the experimental feature `default_mode_request_user_input` (stage "under development", off by default). Otherwise the question goes into the reply as numbered options (`../../issue/workflow.md`).
 - Only the root thread can use it ("request_user_input can only be used by the root thread"); subagents cannot. `codex exec` rejects it.
 - The user runs a command themselves by typing `!<command>` in the prompt, for example `! gh auth login` (`codex-rs/tui/src/chatwidget.rs`).
+- Built-in diff: the user runs `/diff` in the TUI to view the Git working-tree diff (including untracked files); `apply_patch` edits files as structured diffs.
 
 ## 2. Subagents
 

@@ -12,6 +12,7 @@ Sources: https://code.claude.com/docs/en/agent-sdk/user-input.md, https://code.c
 - Not available to subagents. Questions to the user are asked by the main agent.
 - `askUserQuestionTimeout` (60s, 5m, 10m) lets interactive sessions continue past unanswered questions; background sessions wait.
 - The user runs a command themselves by typing `! <command>` in the prompt, for example `! gh auth login`.
+- Built-in diff: the user runs `/diff` (or `Ctrl+X d`) to open the interactive diff panel for uncommitted Git changes; `Edit` and `Write` also show inline diffs.
 
 ## 2. Subagents
 
