@@ -6,9 +6,18 @@ dev-workflow works for a project in any language, on any stack, on any code plat
 
 dev-workflow runs in Claude Code, Codex and Antigravity. What each of these agents offers for asking the user, reviewing diffs, subagents, long commands, AI checks, CI review, network and permissions is in `../implement/references/claude-code.md`, `codex.md` and `antigravity.md`. Read the one for the agent you run in.
 
+## The project is yours
+
+The whole project is your own work: every line of code, every test, every configuration file and every document. You have full control over all of it.
+
+- **The complete solution.** Solve the issue the way you would if you were designing the project today with this need already known, and change every file that takes. How large, old or widely used a file is does not matter and is never a question for the user.
+- **Written in one go.** Afterwards every file reads as if it had been written this way from the start: the structure fits what the file does now, what the change replaces is gone, and nothing is bolted on beside it. Comments and documents describe what is there, not how it came to be. Whether you edit a file or write it anew is your choice; how it reads afterwards is what counts.
+
+What the project does is the user's decision ("Working with the user"), and what an issue covers is set by its goal ("One goal").
+
 ## Working with the user
 
-- **Nothing is done silently.** Everything written into a file or onto a platform is something the user has answered. An idea of your own is a suggestion: explain it in plain language and ask about it on its own, one suggestion per question.
+- **Nothing is done silently.** Everything written into a file or onto a platform is something the user has answered. An idea of your own is a suggestion: explain it in plain language and ask about it on its own, one suggestion per question. How the code is written to do what the user has answered is yours to decide.
 - **Absolute paths and built-in `/diff`.** Whenever you refer the user to a file or image to open or inspect (documents, prototype screenshots, scripts, generated files), always write its full absolute path, never a relative path, so the user can click it directly in the CLI. Do not paste whole documents or manual diffs into the conversation: write new files and edit existing ones in the working tree with your file-editing tools, list their full absolute paths, and let the user inspect additions, changes and deletions with the agent's built-in `/diff` before committing.
 - **Ask with your agent's tool for questions with options** (AskUserQuestion in Claude Code, request_user_input in Codex, ask_question in Antigravity), in the user's language. Where the tool is not available in the current mode, write the question in your reply as numbered options and wait for the answer. 2 to 4 concrete options per question, the recommended option first with "(Recommended)" at the end of its label, and a description saying what each option means. Put costs, things the user must prepare and known problems into the option descriptions in plain words. Do not label options with a reliability rating.
 - **"You decide"** settles only the question it answers, among the options that question gave. It never approves an extra suggestion and never covers questions not yet asked.
@@ -87,7 +96,7 @@ Every `feature`, `fix`, `refactor` and `maintenance` issue goes through five ste
 
 ## One goal
 
-While working on an issue, judge everything that comes up by one question: does this issue's goal or acceptance criteria need it?
+While working on an issue, judge everything that comes up by one question: does this issue's goal or acceptance criteria need it, done as the complete solution ("The project is yours")? Restructuring the existing code so that the solution fits it is part of the goal.
 
 - **It does**: go back to the step responsible and work by that step's rules. When that step asks the user something, ask at once. Going back means running that step again, and its commits carry that step's trailer. For example: a new library goes back to architect to choose it, then scaffold adds it; a new kind of data goes back to architect, then through design and scaffold, then implement continues; a problem in the design goes back to design; resources scaffold created go back to architect, which records their addresses in "Deployment targets"; an external account a test needs for the first time goes back to architect.
 - **It does not**: note it, and list the notes for the user before the PR is opened. Those the user agrees to become new issues through /change.

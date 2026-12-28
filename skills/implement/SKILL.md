@@ -15,14 +15,14 @@ Read `../issue/workflow.md` first. Every rule there applies here. This step chan
 
 ## Plan
 
-The main agent reads the issue, the design it relies on, `.docs/architecture.md`, `AGENTS.md` and `REVIEW.md`, and writes the plan as a comment on the issue: the work units in order, and for each the files it expects to change and the tests it adds. The split into work units is not asked.
+The main agent reads the issue, the design it relies on, `.docs/architecture.md`, `AGENTS.md`, `REVIEW.md` and the code the issue touches, and plans the complete solution (`workflow.md`, "The project is yours"), including the existing code it restructures. The plan is a comment on the issue: the work units in order, and for each the files it expects to change and the tests it adds. The split into work units is not asked.
 
 ## Build
 
 - **One work unit at a time.** Each unit is built by a new developer subagent, which continues from the commits of the unit before. Every check, every review and every fix also gets a new agent, including fixes after the local checks and the local reviews.
-- Give each subagent what it needs, since it does not see this conversation: the issue, the plan, its unit, the design elements, `AGENTS.md`, `REVIEW.md`, the task runner commands, and the rules of `workflow.md` it must follow.
+- Give each subagent what it needs, since it does not see this conversation: the issue, the plan, its unit, the design elements, `AGENTS.md`, `REVIEW.md`, the task runner commands, and the rules of `workflow.md` it must follow. "The project is yours" goes to every subagent that writes code, word for word; the files the plan lists are an expectation, not a limit.
 - **Order of code and tests** by issue type: a `fix` commits a test that reproduces the bug and fails before the fix; a `refactor` leaves the tests unchanged; a `feature` gives every acceptance criterion a test. Otherwise the agent decides whether tests or code come first. Test cases follow `../architect/references/test-subjects.md`.
-- Failing tests, failing CI and review findings are implementation problems: fix them without asking the user.
+- Failing tests, failing CI and review findings are implementation problems: fix them at their cause, without asking the user.
 - When the work shows that something else must change first, follow `workflow.md` ("One goal").
 
 ## Screens
@@ -36,7 +36,7 @@ The main agent reads the issue, the design it relies on, `.docs/architecture.md`
 ## Other work the issue carries
 
 - **Smoke tests**: judge whether the change adds, replaces or removes a smoke test, and which smoke tests are production-safe (`workflow.md`, "Tests against deployed targets").
-- **Migrations**: every change to a data format gets a new versioned migration script and its migration test.
+- **Migrations**: every change to a data format gets a new versioned migration script and its migration test. A merged migration script never changes.
 - **Load scripts**: the issue that builds or changes a flow a performance metric names writes or updates that flow's load script.
 
 ## Before the PR
